@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pending Students • Lumora</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+    
+    body { font-family: 'Inter', sans-serif; }
+    .logo-font { font-family: 'Playfair Display', sans-serif; }
+
+    .hero-bg {
+      background: linear-gradient(135deg, #0f172a 0%, #1e1133 50%, #2a1b4f 100%);
+      background-size: 300% 300%;
+      animation: gentleShift 30s ease infinite;
+    }
+
+    @keyframes gentleShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .glass {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    .table-row {
+      transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .table-row:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 60px -15px rgba(139, 92, 246, 0.4);
+      background: rgba(255,255,255,0.04);
+    }
+
+    .tag {
+      transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+    .tag:hover {
+      transform: translateY(-3px) scale(1.08);
+      box-shadow: 0 10px 25px rgba(167, 139, 250, 0.5);
+    }
+
+    .stat-card {
+      transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    }
+    .stat-card:hover {
+      transform: translateY(-12px);
+    }
+  </style>
+</head>
+<body class="hero-bg text-white min-h-screen">
+
+  <div class="flex h-screen">
+    <!-- Sidebar -->
+    <div class="w-80 glass border-r border-white/10 flex flex-col">
+      <div class="p-10">
+        <h1 class="logo-font text-5xl font-bold tracking-tighter bg-gradient-to-r from-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+          Lumora
+        </h1>
+        <p class="text-violet-400 text-sm mt-1">Education Excellence Platform</p>
+      </div>
+      
+      <div class="flex-1 px-6 space-y-2">
+        <a href="#" class="flex items-center gap-4 px-6 py-6 rounded-3xl bg-gradient-to-r from-violet-500 to-fuchsia-500 text-white font-semibold">
+          <i class="fa-solid fa-user-clock"></i>
+          Pending Students
+        </a>
+        <a href="#" class="flex items-center gap-4 px-6 py-6 rounded-3xl hover:bg-white/10 transition-all">Approved</a>
+        <a href="#" class="flex items-center gap-4 px-6 py-6 rounded-3xl hover:bg-white/10 transition-all">In Progress</a>
+        <a href="#" class="flex items-center gap-4 px-6 py-6 rounded-3xl hover:bg-white/10 transition-all">Analytics</a>
+      </div>
+    </div>
+
+    <!-- Main Area -->
+    <div class="flex-1 flex flex-col">
+      <!-- Top Bar -->
+      <header class="h-20 glass border-b border-white/10 px-12 flex items-center justify-between">
+        <div class="flex items-center gap-6">
+          <h2 class="text-4xl font-semibold tracking-tight">Pending Students</h2>
+          <span class="px-5 py-2 bg-emerald-400/10 text-emerald-300 rounded-3xl text-sm font-medium flex items-center gap-2">
+            <div class="w-2 h-2 bg-emerald-400 rounded-full animate-ping"></div>
+            157 Applications
+          </span>
+        </div>
+
+        <div class="flex items-center gap-6">
+          <div class="relative w-96">
+            <input type="text" id="search" placeholder="Search by name, ID or campus..." 
+                   class="w-full bg-white/10 border border-white/20 focus:border-violet-400 rounded-3xl py-4 px-6 pl-14 outline-none transition-all">
+            <i class="fa-solid fa-magnifying-glass absolute left-6 top-4 text-violet-300"></i>
+          </div>
+          <button onclick="launchConfetti()" class="text-3xl hover:scale-110 transition-transform">✨</button>
+          <div onclick="toggleTheme()" class="w-11 h-11 bg-gradient-to-br from-violet-400 to-fuchsia-400 rounded-3xl flex items-center justify-center cursor-pointer shadow-lg">🌟</div>
+        </div>
+      </header>
+
+      <!-- Stats Row -->
+      <div class="grid grid-cols-5 gap-6 px-12 pt-8">
+        <div class="stat-card glass rounded-3xl p-8">
+          <p class="text-violet-300 text-sm">High Priority</p>
+          <p class="text-5xl font-semibold mt-6">52</p>
+        </div>
+        <div class="stat-card glass rounded-3xl p-8">
+          <p class="text-amber-300 text-sm">Daily Notify</p>
+          <p class="text-5xl font-semibold mt-6">94</p>
+        </div>
+        <div class="stat-card glass rounded-3xl p-8">
+          <p class="text-cyan-300 text-sm">This Week</p>
+          <p class="text-5xl font-semibold mt-6">138</p>
+        </div>
+        <div class="stat-card glass rounded-3xl p-8 col-span-2">
+          <div class="flex justify-between items-end">
+            <div>
+              <p class="text-sm text-white/70">Conversion Rate</p>
+              <p class="text-5xl font-semibold mt-4">82%</p>
+            </div>
+            <div class="h-2 w-40 bg-white/20 rounded-full overflow-hidden">
+              <div class="h-2 w-[82%] bg-gradient-to-r from-violet-400 to-fuchsia-400 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table Section -->
+      <div class="flex-1 p-12 overflow-auto">
+        <div class="glass rounded-3xl overflow-hidden">
+          <div class="p-8 border-b border-white/10 flex items-center justify-between">
+            <div class="flex gap-4">
+              <select class="bg-white/10 border border-white/20 rounded-3xl px-8 py-4 focus:outline-none">
+                <option>Bulk Actions...</option>
+              </select>
+              <button onclick="impersonate()" class="px-8 py-4 bg-gradient-to-r from-violet-500 to-fuchsia-500 rounded-3xl font-medium flex items-center gap-3">
+                <i class="fa-solid fa-mask"></i> Impersonate SSWO
+              </button>
+            </div>
+            <div class="flex gap-4">
+              <button onclick="addNew()" class="px-8 py-4 bg-white text-black rounded-3xl font-medium flex items-center gap-3 hover:bg-amber-300">
+                <i class="fa-solid fa-plus"></i> Add New
+              </button>
+              <button onclick="deleteSelected()" class="px-8 py-4 bg-red-500 rounded-3xl font-medium flex items-center gap-3">Delete</button>
+            </div>
+          </div>
+
+          <table class="w-full">
+            <thead>
+              <tr class="border-b border-white/10">
+                <th class="w-16 p-8"><input type="checkbox" class="w-6 h-6 accent-violet-400"></th>
+                <th class="text-left p-8 font-medium text-white/70">ID</th>
+                <th class="text-left p-8 font-medium text-white/70">Student</th>
+                <th class="text-left p-8 font-medium text-white/70">Date</th>
+                <th class="text-left p-8 font-medium text-white/70">Notify</th>
+                <th class="text-left p-8 font-medium text-white/70">Funding</th>
+                <th class="text-left p-8 font-medium text-white/70">Campus</th>
+                <th class="text-right p-8 pr-12 font-medium text-white/70">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody" class="divide-y divide-white/10"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const students = [
+      { id: 682, name: "Ert O BRIEN", date: "2026-01-13", notify: "Weekly", funding: "CSGP", location: "LOGAN - Ashley Institute" },
+      { id: 676, name: "Sanjay", date: "2026-01-08", notify: "Daily", funding: "CSTA", location: "LOGAN - Ashley Institute" },
+      { id: 675, name: "Vanith", date: "2026-01-07", notify: "Daily", funding: "CSGP", location: "NORTH LAKES - Ashley Institute" },
+      { id: 674, name: "Vijiya Kumar", date: "2026-01-07", notify: "Daily", funding: "CSGP", location: "LOGAN - Ashley Institute" },
+      { id: 673, name: "Jaya SHREE", date: "2026-01-06", notify: "Daily", funding: "CSGP", location: "LOGAN - Ashley Institute" }
+    ];
+
+    function renderTable() {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = '';
+
+      students.forEach(student => {
+        const row = document.createElement('tr');
+        row.className = 'table-row';
+        row.innerHTML = `
+          <td class="p-8"><input type="checkbox" class="w-6 h-6 accent-violet-400"></td>
+          <td class="font-mono">${student.id}</td>
+          <td class="font-semibold">${student.name}</td>
+          <td class="text-white/70">${student.date}</td>
+          <td>
+            <span class="px-8 py-3 rounded-3xl text-sm font-semibold ${student.notify === 'Daily' ? 'bg-amber-400 text-black' : 'bg-sky-400 text-black'}">
+              ${student.notify}
+            </span>
+          </td>
+          <td>
+            <span class="px-8 py-3 bg-gradient-to-r from-violet-400 to-fuchsia-400 text-sm font-semibold rounded-3xl">${student.funding}</span>
+          </td>
+          <td class="text-white/70">${student.location}</td>
+          <td class="text-right pr-12">
+            <div class="flex gap-3 justify-end">
+              <span onclick="animateTag(this)" class="tag cursor-pointer px-6 py-3 bg-white/10 rounded-3xl text-xs font-medium">VAL</span>
+              <span onclick="animateTag(this)" class="tag cursor-pointer px-6 py-3 bg-white/10 rounded-3xl text-xs font-medium">DET</span>
+              <span onclick="animateTag(this)" class="tag cursor-pointer px-6 py-3 bg-emerald-400 text-black rounded-3xl text-xs font-medium">UCO</span>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(row);
+      });
+    }
+
+    function animateTag(el) {
+      el.style.transform = 'scale(1.3)';
+      el.style.backgroundColor = '#c4d0ff';
+      setTimeout(() => {
+        el.style.transform = '';
+        el.style.backgroundColor = '';
+      }, 600);
+    }
+
+    function launchConfetti() {
+      confetti({ particleCount: 200, spread: 70 });
+    }
+
+    function addNew() {
+      launchConfetti();
+      alert("New Student modal opened");
+    }
+
+    function deleteSelected() {
+      alert("Selected records deleted");
+    }
+
+    function impersonate() {
+      launchConfetti();
+      alert("Impersonation mode activated");
+    }
+
+    function toggleTheme() {
+      launchConfetti();
+      alert("Theme switched");
+    }
+
+    window.onload = renderTable;
+  </script>
+</body>
+</html>
